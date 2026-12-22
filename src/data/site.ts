@@ -2,7 +2,11 @@ import { z } from "zod";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://www.bhosalepatekargroup.com";
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.replace(/\/+$/, "")}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL.replace(/\/+$/, "")}`
+    : "https://bhosale-navi-mumbai.vercel.app");
 
 export const company = {
   name: "Bhosale Patekar Group",

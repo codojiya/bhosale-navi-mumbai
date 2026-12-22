@@ -30,7 +30,7 @@ export async function generateMetadata({
     title: `${project.name} — ${project.locationLabel}`,
     description: project.summary,
     path: `/projects/${project.slug}`,
-    image: project.image,
+    image: `/images/og/${project.slug}.jpg`,
   });
 }
 

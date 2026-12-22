@@ -66,10 +66,12 @@ export const metadata: Metadata = {
     description: company.summary,
     images: [
       {
-        url: `${SITE_URL}/images/brand/og-share.webp`,
+        url: `${SITE_URL}/images/brand/og-share.jpg`,
+        secureUrl: `${SITE_URL}/images/brand/og-share.jpg`,
         width: 1200,
         height: 630,
-        alt: company.name,
+        type: "image/jpeg",
+        alt: `${company.name} — Real Estate Developer in Navi Mumbai & Maharashtra`,
       },
     ],
   },
@@ -77,7 +79,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${company.name} | Real Estate Developer`,
     description: company.summary,
-    images: [`${SITE_URL}/images/brand/og-share.webp`],
+    images: [
+      {
+        url: `${SITE_URL}/images/brand/og-share.jpg`,
+        alt: `${company.name} — Real Estate Developer in Navi Mumbai & Maharashtra`,
+      },
+    ],
   },
   robots: {
     index: true,

@@ -6,7 +6,7 @@ export function buildMetadata({
   title,
   description,
   path = "/",
-  image = "/images/brand/og-share.webp",
+  image = "/images/brand/og-share.jpg",
 }: {
   title: string;
   description: string;
@@ -15,6 +15,11 @@ export function buildMetadata({
 }): Metadata {
   const canonical = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
   const fullImage = image.startsWith("http") ? image : `${SITE_URL}${image}`;
+  const mimeType = fullImage.toLowerCase().endsWith(".png")
+    ? "image/png"
+    : fullImage.toLowerCase().endsWith(".webp")
+    ? "image/webp"
+    : "image/jpeg";
 
   return {
     title,
@@ -30,8 +35,10 @@ export function buildMetadata({
       images: [
         {
           url: fullImage,
-          width: image.startsWith("/images/projects/") ? 473 : 1200,
-          height: image.startsWith("/images/projects/") ? 550 : 630,
+          secureUrl: fullImage,
+          width: 1200,
+          height: 630,
+          type: mimeType,
           alt: `${title} — ${company.name}`,
         },
       ],
@@ -40,7 +47,12 @@ export function buildMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [fullImage],
+      images: [
+        {
+          url: fullImage,
+          alt: `${title} — ${company.name}`,
+        },
+      ],
     },
   };
 }
@@ -54,7 +66,7 @@ export function organizationJsonLd() {
     legalName: company.legalName,
     url: SITE_URL,
     logo: `${SITE_URL}/images/brand/logo.svg`,
-    image: `${SITE_URL}/images/brand/og-share.webp`,
+    image: `${SITE_URL}/images/brand/og-share.jpg`,
     foundingDate: "2003",
     description: company.summary,
     email: company.email,
