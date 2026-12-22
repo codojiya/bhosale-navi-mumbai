@@ -1,69 +1,124 @@
+import { Principles } from "@/components/Principles";
+import { AwardGallery } from "@/components/AwardGallery";
+import { RegionStudy } from "@/components/RegionStudy";
+import { projects } from "@/data/projects";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Plus } from "lucide-react";
+import {
+  company,
+  portfolioMetrics,
+  buyerFaqs,
+  testimonials,
+} from "@/data/site";
+import {
+  ongoingProjects,
+  completedProjects,
+  upcomingProjects,
+} from "@/data/projects";
+import { buildMetadata, faqJsonLd } from "@/lib/seo";
+import { HeroShowcase } from "@/components/HeroShowcase";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import { JsonLd } from "@/components/JsonLd";
+import { Collection } from "@/components/Collection";
 
+export const metadata = buildMetadata({
+  title: "Real Estate Developer in Navi Mumbai & Maharashtra",
+  description: company.summary,
+  path: "/",
+});
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <JsonLd data={faqJsonLd()} />
+      <HeroShowcase />
+      <section id="group" className="spread">
+        <p className="kicker">Bhosale Patekar Group</p>
+        <h2 className="display">
+          From Navi Mumbai
+          <br /> to the <em>Konkan coast.</em>
+        </h2>
+        <Principles />
+        <div className="founding">
+          <p>
+            Shri Babasaheb Mahadev Bhosale and Shri Prashant Prabhakar Patekar
+            founded the group in 2003. Today our work spans homes, shops,
+            schools and healthcare facilities across Maharashtra.
           </p>
+          <Link className="line-link" href="/about">
+            About the group <ArrowUpRight />
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+      <Collection
+        exhibits={[
+          ongoingProjects[0],
+          ongoingProjects[2],
+          completedProjects[0],
+          upcomingProjects[0],
+        ]}
+      />
+      <section className="record">
+        <div>
+          <p className="kicker">Since 2003</p>
+          <h2 className="display">
+            Our <em>legacy</em>
+          </h2>
+          <Link className="line-link" href="/legacy">
+            View timeline <ArrowUpRight />
+          </Link>
         </div>
-      </main>
-    </div>
+        <dl>
+          {portfolioMetrics.map((m) => (
+            <div key={m.id}>
+              <dt>
+                {m.label}
+                <br />
+                <small>{m.unit}</small>
+              </dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <div className="panorama" data-depth>
+        <Image
+          src="/images/editorial/courtyard.webp"
+          alt="Conceptual interior study with a shaded garden"
+          fill
+          sizes="100vw"
+        />
+      </div>
+      <RegionStudy
+        counts={company.regions.map(
+          (r) => projects.filter((p) => p.region === r.name).length,
+        )}
+      />
+      <AwardGallery home />
+      <section className="honour">
+        <p className="kicker">Client perspective</p>
+        <blockquote>
+          “{testimonials[0].quote.split(". ").slice(0, 2).join(". ")}.”
+        </blockquote>
+        <p>
+          {testimonials[0].author} · {testimonials[0].role}
+        </p>
+      </section>
+      <section className="record questions" id="contact">
+        <div>
+          <h2 className="display">Questions</h2>
+          {buyerFaqs.map((f) => (
+            <details key={f.question}>
+              <summary>
+                {f.question}
+                <Plus />
+              </summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+        <EnquiryForm defaultType="general" heading="Make an enquiry" />
+      </section>
+    </>
   );
 }

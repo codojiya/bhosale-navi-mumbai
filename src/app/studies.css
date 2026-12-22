@@ -1,0 +1,407 @@
+﻿/* Light, material, space — a moving aperture with a fixed reading edge. */
+.studies,
+.intentions {
+  touch-action: pan-y pinch-zoom;
+  isolation: isolate;
+}
+.leaf {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s 0.55s;
+}
+.leaf[data-current="true"] {
+  opacity: 1;
+  z-index: 1;
+  transition: none;
+  animation: openStudy 0.85s var(--ease);
+} /* Keep idle layers unclipped so browser lazy loading can see them. */
+@keyframes openStudy {
+  from {
+    clip-path: ellipse(0 0 at 50% 96%);
+  }
+  to {
+    clip-path: ellipse(121% 118% at 50% 96%);
+  }
+}
+.leaf img {
+  transform: scale(1.09);
+  transition: transform 1.35s var(--ease);
+}
+.leaf[data-current="true"] img {
+  transform: scale(1);
+}
+.study-words {
+  margin: 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.study-words button,
+.value-words button,
+.catalogue button span {
+  font: 400 clamp(54px, 6.6vw, 125px)/1.02 var(--display);
+  letter-spacing: -0.03em;
+  transition:
+    color 0.35s,
+    transform 0.54s var(--ease);
+}
+.study-words button {
+  display: flex;
+  align-items: center;
+  color: #616d70;
+}
+.study-words button[aria-pressed="true"] {
+  font-style: italic;
+  color: var(--ink-primary);
+  transform: translateX(2.4vw);
+}
+.study-words button:after {
+  content: "";
+  height: 1px;
+  width: 4.3vw;
+  background: currentColor;
+  margin-left: 24px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.5s var(--ease);
+}
+.study-words button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.study-caption {
+  max-width: 37ch;
+  min-height: 5em;
+  line-height: 1.6;
+  font-size: clamp(16px, 1.25vw, 22px);
+}
+.founding {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4vw;
+  grid-column: 1/-1;
+  border-top: var(--line);
+  padding-top: 2.5vw;
+}
+.founding p {
+  font: 400 clamp(27px, 2.55vw, 48px)/1.22 var(--display);
+  max-width: 40ch;
+}
+.founding a {
+  flex: none;
+}
+.collection .print-stack img {
+  transition:
+    opacity 0.6s,
+    transform 0.88s var(--ease),
+    clip-path 0.84s var(--ease);
+  transform: translateY(3%) scale(0.94);
+  clip-path: inset(30% 0 0 0 round 45% 45% 0 0);
+}
+.collection .print-stack img[data-current="true"] {
+  transform: none;
+  clip-path: inset(0 0 0 0 round 0% 0% 0 0);
+}
+.print-stack {
+  overflow: hidden;
+}
+.collection button[aria-pressed="true"] small {
+  color: #edc79e;
+}
+.menu-layout nav > div:first-child a {
+  transition:
+    transform 0.4s var(--ease),
+    color 0.32s;
+}
+.menu-layout nav > div:first-child a:is(:hover, :focus-visible) {
+  transform: translateX(0.12em);
+}
+/* An architectural view opens around the selected statement. */
+.intentions {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-obsidian);
+  color: white;
+  display: grid;
+  align-items: center;
+  padding: var(--space) var(--edge);
+  min-height: min(75svh, 820px);
+}
+.intentions img {
+  z-index: -2;
+  opacity: 0;
+  transform: scale(1.12);
+  transition:
+    opacity 0.82s,
+    transform 2.1s var(--ease);
+}
+.intentions img[data-current="true"] {
+  opacity: 1;
+  transform: none;
+}
+.intentions:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #081e30eb, #112732af 42%, #17273833 85%);
+}
+.chapter .intent-copy .kicker {
+  font: 500 11px/1.4 var(--body);
+  letter-spacing: 0.14em;
+}
+.value-words {
+  display: flex;
+  align-items: center;
+  gap: 2.6vw;
+  margin: 3vw 0;
+}
+.value-words button {
+  color: #fff;
+  position: relative;
+  padding-bottom: 0.1em;
+}
+.value-words button[aria-pressed="true"] {
+  font-style: italic;
+  color: #ffdbab;
+}
+.value-words button:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.value-words button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.intent-copy [aria-live] {
+  min-height: 5em;
+  font-size: clamp(19px, 1.6vw, 32px);
+  max-width: 36ch;
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-caption p,
+  .intent-copy [aria-live] p:not([hidden]) {
+    animation: read-in 0.54s var(--ease);
+  }
+}
+@keyframes read-in {
+  from {
+    clip-path: inset(0 0 100%);
+    transform: translateY(6px);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+/* The homepage exhibition uses titles to rotate the photographic display. */
+.exhibition {
+  max-width: none;
+  background: #172d39;
+  color: var(--ink-inverse);
+  grid-template-columns: 1fr 1.05fr;
+  gap: 0 6vw;
+  padding-block: var(--space);
+}
+.exhibition .cabinet {
+  grid-column: 1;
+  grid-row: 1/3;
+}
+.exhibition .cabinet .disc {
+  background: #172d39;
+  border-color: #fff8;
+}
+.exhibition .plinth {
+  outline: 1px solid #f1d4a884;
+  outline-offset: 10px;
+}
+.exhibition .plinth:focus-visible {
+  outline: 3px solid white;
+}
+.chapter .exhibition .salon-title {
+  font-size: clamp(58px, 6vw, 116px);
+}
+.exhibition .stops {
+  display: none;
+}
+.catalogue {
+  margin: 38px 0 28px;
+}
+.catalogue button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1.4vw;
+  min-height: 60px;
+  padding: 14px 0;
+  border-top: 1px solid #ffffff42;
+  text-align: left;
+}
+.catalogue button:last-child {
+  border-bottom: 1px solid #ffffff42;
+}
+.catalogue button span {
+  font-size: clamp(30px, 3vw, 62px);
+}
+.catalogue button small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.catalogue button small:last-child {
+  margin-left: auto;
+}
+.catalogue button[aria-pressed="true"] {
+  color: #edc79e;
+}
+.catalogue button[aria-pressed="true"] span {
+  transform: translateX(0.25em);
+  font-style: italic;
+}
+.exhibition .legend article p:nth-child(n + 4) {
+  display: none;
+}
+.exhibition .legend article p {
+  font-size: 14px;
+  color: #d5dfe2;
+}
+.exhibition .legend article .kicker {
+  font-size: 11px;
+}
+.exhibition .award-title {
+  margin: 10px 0 3px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.exhibition .line-link {
+  margin-top: 20px;
+}
+.honour {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  padding-block: 6vw;
+}
+.honour blockquote {
+  font-size: clamp(28px, 3vw, 60px);
+  margin: 28px auto;
+}
+@media (max-width: 760px) {
+  .words {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .words .kicker {
+    font-size: 10px;
+  }
+  .study-words {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0;
+    justify-content: space-between;
+    margin: 14px 0 18px;
+  }
+  .study-words button {
+    font-size: 9vw;
+    padding: 3px 0 8px;
+    min-height: 46px;
+    position: relative;
+  }
+  .study-words button[aria-pressed="true"] {
+    transform: none;
+  }
+  .study-words button:after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+  }
+  .study-caption {
+    min-height: 5em;
+    font-size: 16px;
+  }
+  .founding {
+    display: block;
+    padding-top: 24px;
+  }
+  .founding p {
+    font-size: 26px;
+  }
+  .founding a {
+    margin-top: 20px;
+  }
+  .intentions {
+    min-height: 460px;
+    align-items: end;
+    padding-bottom: 34px;
+  }
+  .intentions:before {
+    background: linear-gradient(#081e3011, #081e30c9 53%, #081e30ed);
+  }
+  .value-words {
+    gap: 7vw;
+    margin: 24px 0;
+  }
+  .value-words button {
+    font-size: 14vw;
+  }
+  .intent-copy [aria-live] {
+    min-height: 6.2em;
+    font-size: 18px;
+  }
+  .chapter .exhibition .salon-title {
+    font-size: 10.2vw;
+  }
+  .exhibition {
+    padding-block: 46px;
+  }
+  .exhibition .cabinet {
+    margin-top: 32px;
+  }
+  .exhibition .plinth {
+    outline-offset: 6px;
+  }
+  .exhibition .catalogue {
+    display: none;
+  }
+  .exhibition .stops {
+    display: flex;
+    margin-top: 16px;
+  }
+  .exhibition .stops button {
+    border-color: #ffffff66;
+  }
+  .exhibition .stops [aria-pressed="true"] {
+    color: #ffdbab;
+    border-color: currentColor;
+  }
+  .exhibition .legend {
+    min-height: 0;
+  }
+  .exhibition .award-title {
+    font: 400 8.4vw/1.06 var(--display);
+    margin: 12px 0;
+  }
+  .exhibition .legend article {
+    min-height: 164px;
+  }
+  .exhibition .legend article .kicker {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+  .exhibition .line-link {
+    margin-top: 5px;
+  }
+  .honour {
+    padding: 48px var(--edge);
+  }
+}
